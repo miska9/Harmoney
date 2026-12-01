@@ -51,7 +51,7 @@ jobs:
         run: |
           npm install
           # ติดตั้ง Capacitor ให้ครบเสมอ แม้ package.json ใน repo จะเป็นเวอร์ชันเก่า
-          npm install --no-save @capacitor/core@^7.0.0 @capacitor/cli@^7.0.0 @capacitor/android@^7.0.0 @capacitor/assets@^3.0.5
+          npm install --no-save @capacitor/core@^7.0.0 @capacitor/cli@^7.0.0 @capacitor/android@^7.0.0 @capacitor/share@^7.0.0 @capacitor/filesystem@^7.0.0 @capacitor/assets@^3.0.5
           npm run vendor
           npx cap --version
 
