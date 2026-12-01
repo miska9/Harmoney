@@ -1,13 +1,13 @@
 {
-  "name": "หารโมนี่",
-  "short_name": "หารโมนี่",
+  "name": "HARMONEY",
+  "short_name": "HARMONEY",
   "description": "แอปหารบิลกับเพื่อน หารกันอย่างลงตัว",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f3f2ff",
-  "theme_color": "#5b4bff",
+  "background_color": "#f5f2ff",
+  "theme_color": "#6d4aff",
   "lang": "th",
   "icons": [
     {

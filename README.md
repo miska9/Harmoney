@@ -1,4 +1,18 @@
-# หารโมนี่ (Harmoney): คู่มือทำเป็นแอป iOS / Android
+# HARMONEY
+
+แอปหารบิลกับเพื่อน ใช้หารค่าทริปและค่ากิน โค้ดแอปทั้งหมดอยู่ที่ `www/index.html` (ไฟล์เดียว แก้ไขได้ตรงๆ บน GitHub)
+
+## เริ่มต้นกับ GitHub
+```bash
+git remote -v                      # ควรเห็น https://github.com/miska9/Harmoney.git
+git push -u origin main
+```
+- แก้โค้ดบนเว็บ GitHub ได้เลย: เปิดไฟล์ `www/index.html` แล้วกดไอคอนดินสอ หรือกดปุ่ม `.` บนหน้า repo เพื่อเปิดตัวแก้ไข
+- ออนไลน์ฟรีด้วย GitHub Pages: ไปที่ Settings → Pages → Source เลือก **GitHub Actions** ทุกครั้งที่ push เข้า `main` จะอัปเดตเว็บอัตโนมัติ (เปิดลิงก์บนมือถือแล้วเพิ่มลงหน้าจอโฮมเป็น PWA ได้)
+
+---
+
+# HARMONEY: คู่มือทำเป็นแอป iOS / Android
 
 โปรเจกต์นี้ห่อเว็บแอปในโฟลเดอร์ `www/` ด้วย Capacitor ให้เป็นแอปจริง พร้อมใช้เป็น PWA ติดตั้งจากเบราว์เซอร์ได้ด้วย
 
