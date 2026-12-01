@@ -50,7 +50,10 @@ jobs:
       - name: Install dependencies
         run: |
           npm install
+          # ติดตั้ง Capacitor ให้ครบเสมอ แม้ package.json ใน repo จะเป็นเวอร์ชันเก่า
+          npm install --no-save @capacitor/core@^7.0.0 @capacitor/cli@^7.0.0 @capacitor/android@^7.0.0 @capacitor/assets@^3.0.5
           npm run vendor
+          npx cap --version
 
       - name: Add Android platform
         run: |
