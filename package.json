@@ -1,0 +1,14 @@
+{
+  "name": "harmoney-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "\u0e2b\u0e32\u0e23\u0e42\u0e21\u0e19\u0e35\u0e48 (Harmoney) \u0e41\u0e2d\u0e1b\u0e2b\u0e32\u0e23\u0e1a\u0e34\u0e25",
+  "scripts": {
+    "vendor": "node scripts/copy-vendor.js",
+    "assets": "capacitor-assets generate",
+    "sync": "npm run vendor && cap sync"
+  },
+  "dependencies": {
+    "qrcode-generator": "1.4.4"
+  }
+}

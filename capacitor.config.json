@@ -1,0 +1,8 @@
+{
+  "appId": "com.harmoney.app",
+  "appName": "หารโมนี่",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
