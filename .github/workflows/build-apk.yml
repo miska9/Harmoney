@@ -65,6 +65,12 @@ jobs:
       - name: Sync web code into Android project
         run: npx cap sync android
 
+      - name: Use a fixed debug key (so every build can update the previous one)
+        if: env.BUILD_TYPE == 'debug'
+        run: |
+          mkdir -p ~/.android
+          base64 -d .github/debug.keystore.b64 > ~/.android/debug.keystore
+
       - name: Build debug APK
         if: env.BUILD_TYPE == 'debug'
         working-directory: android
