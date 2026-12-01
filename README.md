@@ -16,6 +16,37 @@ git push -u origin main
 
 โปรเจกต์นี้ห่อเว็บแอปในโฟลเดอร์ `www/` ด้วย Capacitor ให้เป็นแอปจริง พร้อมใช้เป็น PWA ติดตั้งจากเบราว์เซอร์ได้ด้วย
 
+## สร้างไฟล์ APK อัตโนมัติด้วย GitHub Actions
+ไฟล์ `.github/workflows/build-apk.yml` สร้าง APK ให้บนเซิร์ฟเวอร์ของ GitHub ไม่ต้องติดตั้ง Android Studio
+
+### วิธีที่ 1: APK สำหรับทดสอบ (ง่ายที่สุด)
+1. ไปที่แท็บ **Actions** ของ repo เลือก **Build Android APK**
+2. กด **Run workflow** เลือก `debug` แล้วกดรัน (รอประมาณ 5-10 นาที)
+3. เปิดรอบที่รันเสร็จ เลื่อนลงไปที่ **Artifacts** ดาวน์โหลด `HARMONEY-apk` แตกซิปจะได้ `HARMONEY-debug.apk`
+4. ส่งไฟล์เข้า Android แล้วติดตั้ง (ต้องอนุญาตติดตั้งจากแหล่งที่ไม่รู้จัก)
+
+### วิธีที่ 2: APK ที่เซ็นชื่อแล้ว (สำหรับแจกจ่าย)
+1. สร้างกุญแจเซ็น (ทำครั้งเดียว เก็บไฟล์และรหัสให้ดี ห้ามทำหาย):
+   ```bash
+   keytool -genkeypair -v -keystore release.jks -alias harmoney -keyalg RSA -keysize 2048 -validity 10000
+   base64 -w0 release.jks > release.jks.b64     # บน Mac ใช้ base64 -i release.jks
+   ```
+2. ที่ repo ไปที่ **Settings → Secrets and variables → Actions → New repository secret** สร้าง 4 ค่า
+   - `ANDROID_KEYSTORE_BASE64` = เนื้อหาในไฟล์ `release.jks.b64`
+   - `ANDROID_KEYSTORE_PASSWORD` = รหัสผ่านของ keystore
+   - `ANDROID_KEY_ALIAS` = `harmoney` (หรือชื่อที่ตั้ง)
+   - `ANDROID_KEY_PASSWORD` = รหัสผ่านของ key
+3. รัน **Build Android APK** เลือก `release` จะได้ `HARMONEY-release.apk`
+
+### วิธีที่ 3: ออกเวอร์ชันด้วย tag
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+workflow จะสร้าง APK และแนบไว้ในหน้า **Releases** ให้อัตโนมัติ
+
+หมายเหตุ: ถ้าจะขึ้น Google Play ต้องใช้ไฟล์ AAB ซึ่งยังไม่ได้ตั้งค่าไว้ใน workflow นี้ และรหัสเวอร์ชัน (versionCode) ต้องเพิ่มทุกครั้งที่อัปโหลด
+
 ## ทางลัด: ใช้งานบนมือถือทันที (PWA ไม่ต้องผ่านสโตร์)
 1. นำโฟลเดอร์ `www/` ไปโฮสต์แบบ HTTPS ฟรี เช่น ลากโฟลเดอร์ไปวางที่ https://app.netlify.com/drop หรือใช้ GitHub Pages
 2. เปิดลิงก์ที่ได้บนมือถือ
