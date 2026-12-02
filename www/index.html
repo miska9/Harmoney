@@ -138,6 +138,9 @@ main>.rc .rl[style*="font-size:18px"]{background:var(--ac);color:var(--acink);ma
 .card.pc .nb.neg{color:var(--neg)}
 button.fxb{display:inline-flex;align-items:center;gap:7px;padding:7px 14px 7px 7px;border-radius:999px;font-size:13px;font-weight:700;color:var(--ink);background:var(--soft);border:1px solid var(--line);box-shadow:0 2px 8px var(--glow);transition:transform .15s,box-shadow .2s}
 button.fxb i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--acink)}
+button.fxb.op{margin:0 0 8px;background:linear-gradient(135deg,var(--soft),var(--card));padding-right:10px}
+button.fxb em{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.6px;padding:2px 7px;border-radius:99px;background:var(--glow);color:var(--ink);opacity:.8;margin-left:2px}
+button.fxb.op:hover{box-shadow:0 4px 14px var(--glow)}
 button.fxb:active{transform:scale(.95)}
 button.fxb.spin svg{animation:fxspin .8s cubic-bezier(.4,0,.2,1)}
 @keyframes fxspin{to{transform:rotate(360deg)}}
@@ -470,7 +473,7 @@ function delMember(id){
   if(t.expenses.some(function(e){return paidBy(e,id)>0||e.sp[id]!==undefined})||t.pays.some(function(p){return p.from===id||p.to===id})){toast('ลบไม่ได้ มีรายการที่เกี่ยวข้อง');return}
   t.members=t.members.filter(function(m){return m.id!==id});save();render();
 }
-function fxHtml(t){var fx=D.fx||{};if(!D.fxOpen)return '<button class="ghost sm" style="margin:0 0 6px" onclick="fxTog()">💱 แปลงจากสกุลเงินอื่น</button>';
+function fxHtml(t){var fx=D.fx||{};if(!D.fxOpen)return '<button class="fxb op" onclick="fxTog()"><i><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4M21 7H8M7 21l-4-4 4-4M3 17h13"/></svg></i>แปลงจากสกุลเงินอื่น<em>FX</em></button>';
  var c=fx.c||(t.cur==='THB'?'USD':'THB');if(c===t.cur)c=t.cur==='USD'?'EUR':'USD';
  return '<div class="card" style="padding:12px;margin-bottom:8px"><div class="row" style="gap:6px"><select id="fxc" onchange="fxSel()" style="flex:1.8">'+curOpts(c)+'</select><input id="fxa" type="number" inputmode="decimal" step="any" placeholder="จำนวนในสกุลนั้น" value="'+esc(fx.a||'')+'" oninput="fxCalc()" style="flex:1"></div><div class="mute" id="fxl" style="margin:8px 0 4px"></div><input id="fxr" type="number" inputmode="decimal" step="any" placeholder="เรตแลกเปลี่ยน" value="'+esc(fx.r||'')+'" oninput="fxCalc()"><div class="mute" id="fxs" style="font-size:12px;margin:6px 0 0"></div><div class="row" style="margin-top:8px"><button id="fxbtn" class="fxb" onclick="fxAuto(true)"><i><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></svg></i>อัปเดตเรต</button><b class="grow" id="fxo" style="text-align:right"></b><button class="ghost sm" onclick="fxTog()">ปิดตัวแปลง</button></div></div>'}
 function fxTog(){syncD();D.fxOpen=!D.fxOpen;renderModal();if(D.fxOpen)setTimeout(function(){fxCalc(true);fxAuto()},0)}
