@@ -72,6 +72,25 @@ html[data-pat="lines"] body{background-image:radial-gradient(520px 360px at 100%
 .sb>aside{position:absolute;left:0;top:0;bottom:0;width:min(84%,320px);background:var(--bg);padding:calc(20px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));overflow:auto;animation:sl .24s cubic-bezier(0,0,.2,1);box-shadow:6px 0 24px rgba(0,0,0,.25)}
 @keyframes sl{from{transform:translateX(-100%)}}
 @media (prefers-reduced-motion:reduce){.sb>aside{animation:none}}
+
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+button{transition:transform .14s ease,background-color .25s ease,color .2s ease,opacity .2s ease,box-shadow .2s ease}
+button:active{transform:scale(.95)}
+.card,.sec,.rc,nav,.chip,.tag,input,select{transition:background-color .3s ease,border-color .3s ease,color .3s ease,box-shadow .2s ease,transform .14s ease}
+.card[onclick]:active{transform:scale(.985)}
+input:focus,select:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px rgba(138,92,255,.22)}
+.sheet{transition:background .24s ease;animation:fi .24s ease-out}
+.sheet>div{animation:su .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes su{from{transform:translateY(48px);opacity:0}}
+.sheet.out{background:rgba(0,0,0,0);pointer-events:none}
+.sheet.out>div{transform:translateY(48px);opacity:0;transition:transform .22s cubic-bezier(.4,0,1,1),opacity .22s ease}
+.sheet.noanim,.sheet.noanim>div{animation:none}
+main.pg{animation:mf .26s cubic-bezier(.2,.8,.2,1)}
+@keyframes mf{from{opacity:0;transform:translateY(8px)}}
+.toast{animation:ti .24s cubic-bezier(.2,.8,.2,1);transition:opacity .28s ease}
+@keyframes ti{from{opacity:0;transform:translate(-50%,12px)}}
+.toast.out{opacity:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -103,7 +122,11 @@ function pickImg(inp){var f=inp.files&&inp.files[0];if(!f)return;var r=new FileR
 function roundsUp(t){var c=t&&t.cur;return !(c==='USD'||c==='EUR')}
 function cup(x){return Math.ceil(Math.round(x*1e6)/1e6)}
 function dec(t){var c=t&&t.cur;return (c==='JPY'||c==='KRW')?0:2}
-function toast(msg){var d=document.createElement('div');d.className='toast';d.textContent=tx(msg);document.body.appendChild(d);setTimeout(function(){d.remove()},1800)}
+
+var PK='';function pgAnim(){var k=S.cur+'|'+S.tab;if(k===PK)return;PK=k;var m=document.querySelector('#app main');if(!m)return;m.classList.add('pg');setTimeout(function(){m.classList.remove('pg')},320)}
+(function(){var rm0=Element.prototype.remove,cl={};Element.prototype.remove=function(){var e=this;if(e.classList&&e.classList.contains('sheet')&&!e._cl&&e.parentNode&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)){e._cl=1;e._t=Date.now();if(e.id){cl[e.id]=e;e.removeAttribute('id')}e.classList.add('out');setTimeout(function(){rm0.call(e)},240);return}rm0.call(e)};
+try{new MutationObserver(function(ms){ms.forEach(function(m){Array.prototype.forEach.call(m.addedNodes,function(n){if(n.classList&&n.classList.contains('sheet')&&n.id){var o=cl[n.id];if(o&&o.parentNode&&Date.now()-o._t<150){rm0.call(o);n.classList.add('noanim')}delete cl[n.id]}})})}).observe(document.body,{childList:true})}catch(e){}})();
+function toast(msg){var d=document.createElement('div');d.className='toast';d.textContent=tx(msg);document.body.appendChild(d);setTimeout(function(){d.className='toast out'},1550);setTimeout(function(){d.remove()},1850)}
 
 /* ---- logic ---- */
 function hs(x){var h=0,i;for(i=0;i<x.length;i++)h=(h*31+x.charCodeAt(i))>>>0;return h}
@@ -503,7 +526,7 @@ function render(){
     if(S.tab==='exp')h+='<button class="pri fab" onclick="openExpense()">+ เพิ่มรายการ</button>';
     h+='<nav><div>'+[['exp','<svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.1"/><circle cx="4.5" cy="12" r="1.1"/><circle cx="4.5" cy="18" r="1.1"/></svg>','รายการจ่าย'],['bal','<svg viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg>','สรุปยอด'],['mem','<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2c2.4.3 4 2.2 4 5"/></svg>','สมาชิก']].map(function(x){return '<button aria-label="'+x[2]+'" class="'+(S.tab===x[0]?'on':'')+'" onclick="go(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')+'</div></nav>';
   }
-  document.getElementById('app').innerHTML=h;
+  document.getElementById('app').innerHTML=h;pgAnim();
   if(S.modal==='trip')showTripSheet();
   if(S.modal==='exp')renderModal();
 }
