@@ -67,6 +67,8 @@ input,select{background:color-mix(in srgb,var(--card) 58%,transparent);border-co
 .card.pc{-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 @media (prefers-reduced-transparency:reduce){body::before{display:none}.card,.sec,nav,.sheet,.sheet>div,input,select{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.card,.sec{background:var(--card)}nav{background:var(--card)}.sheet>div{background:var(--bg)}input,select{background:var(--card)}}
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px;margin-right:8px;flex:none}
+.ghost .ic,.mute>.ic{margin:0}
 input[type=checkbox]{width:22px;min-height:22px;height:22px;accent-color:var(--ac)}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px)}
 nav div{display:flex;width:100%;max-width:var(--w)}
@@ -353,7 +355,7 @@ function setTheme(v){ST.theme=v;saveST();applyTheme();refreshSb()}
 function setDefCur(v){ST.cur=v;saveST()}
 function clearAll(){askConfirm('ลบทริปและข้อมูลทั้งหมดถาวร?',function(){S.trips=[];S.cur=null;save();closeSb();render()},'ข้อมูลทุกทริปในเครื่องนี้จะหายถาวร กู้คืนไม่ได้ แนะนำให้คัดลอกข้อมูลสำรองไว้ก่อน','ลบทั้งหมด',true)}
 function profCard(){var p=ST.profile;
- return '<div class="card row" onclick="openProfile()" style="cursor:pointer">'+pav(p,48)+'<div class="grow"><b>'+(p.name?esc(p.name):'ตั้งชื่อโปรไฟล์')+'</b><div class="mute">'+(p.pp?bkName(p.bank)+' '+esc(p.pp):'แตะเพื่อแก้ไขโปรไฟล์')+'</div></div><span class="mute">✎</span></div>'}
+ return '<div class="card row" onclick="openProfile()" style="cursor:pointer">'+pav(p,48)+'<div class="grow"><b>'+(p.name?esc(p.name):'ตั้งชื่อโปรไฟล์')+'</b><div class="mute">'+(p.pp?bkName(p.bank)+' '+esc(p.pp):'แตะเพื่อแก้ไขโปรไฟล์')+'</div></div><span class="mute">'+IC('pen')+'</span></div>'}
 var PD=null;
 function openProfile(){PD=JSON.parse(JSON.stringify(ST.profile));PD.color=PD.color||0;drawProfile()}
 function closeProfile(){var o=document.getElementById('pf');if(o)o.remove()}
@@ -382,6 +384,8 @@ function tg(e){return e.tag&&e.tag!=='อื่นๆ'?e.tag:''}
 function tk(e){return tg(e)||e.title}
 function uTxt(t){return t.cur==='THB'?'บาท':t.cur}
 var CHK='<svg class="cis" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+var ICP={list:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',qr:'<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3M20 14v.01M14 20h.01M17 20h3v-3"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H16"/>',imp:'<path d="M12 4v11M7.5 11 12 15.5 16.5 11M4 20h16"/>',trash:'<path d="M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v5M14 11v5"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>'};
+function IC(n){return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+ICP[n]+'</svg>'}
 var IMGI='<svg class="cis" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg>';
 var LGN=0;function logoSvg(s){var g='lgg'+(++LGN);return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 1024 1024" style="flex:none;color:#fff" aria-hidden="true"><defs><linearGradient id="'+g+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b4bff"/><stop offset="1" stop-color="#8a5cff"/></linearGradient></defs><rect width="1024" height="1024" rx="230" fill="#6d4aff"/><rect width="1024" height="1024" rx="230" fill="url(#'+g+')"/><path d="M497 238A300 300 0 0 0 497 838Z" fill="#fff"/><path d="M527 186A300 300 0 0 1 527 786Z" fill="#cfc8ff"/></svg>'}
 function recOf(t,id){var g={},order=[],S=0,P=0,R=0,pa=0;
@@ -490,11 +494,11 @@ function nativeShare(b64){var C=window.Capacitor,P=C&&C.Plugins;if(!(C&&C.isNati
 function sbHtml(){
  var seg=[['auto','อัตโนมัติ'],['light','สว่าง'],['dark','มืด']].map(function(x){return '<button class="'+(ST.theme===x[0]?'on':'')+'" onclick="setTheme(\''+x[0]+'\')">'+x[1]+'</button>'}).join('');
  var cs=curOpts(ST.cur);
- return '<div class="row" style="margin-bottom:4px">'+logoSvg(30)+'<b class="grow">HARMONEY</b><button class="ghost sm" onclick="closeSb()" aria-label="ปิดเมนู">✕</button></div>'+profCard()
- +'<button style="width:100%;text-align:left" onclick="closeSb();home()">🧾 ทริปทั้งหมด</button>'
- +(ST.profile.pp&&!ST.profile.bank?'<button style="width:100%;text-align:left;margin-top:8px" onclick="showMyQR()">📱 QR รับเงินของฉัน</button>':'')
+ return '<div class="row" style="margin-bottom:4px">'+logoSvg(30)+'<b class="grow">HARMONEY</b><button class="ghost sm" onclick="closeSb()" aria-label="ปิดเมนู">'+IC('x')+'</button></div>'+profCard()
+ +'<button style="width:100%;text-align:left" onclick="closeSb();home()">'+IC('list')+'ทริปทั้งหมด</button>'
+ +(ST.profile.pp&&!ST.profile.bank?'<button style="width:100%;text-align:left;margin-top:8px" onclick="showMyQR()">'+IC('qr')+'QR รับเงินของฉัน</button>':'')
  +'<h2>ตั้งค่า</h2><div class="card"><div class="mute" style="margin-bottom:6px">ภาษา / Language</div>'+segHtml([['th',U('ไทย')],['en',U('English')]],ST.lang,'setLang')+'<div class="mute" style="margin:12px 0 6px">ธีม</div><div class="seg">'+seg+'</div>'+themeUi()+'<div class="mute" style="margin:12px 0 6px">สกุลเงินเริ่มต้นของทริปใหม่</div><select onchange="setDefCur(this.value)">'+cs+'</select></div>'
- +'<h2>เพิ่มเติม</h2><button style="width:100%;text-align:left;margin-bottom:8px" onclick="copyText(JSON.stringify(S.trips),\'คัดลอกข้อมูลสำรองแล้ว\',true)">📋 คัดลอกข้อมูลสำรอง</button><button style="width:100%;text-align:left;margin-bottom:8px" onclick="openImport()">📥 นำเข้าข้อมูลสำรอง</button><button class="danger" style="width:100%;text-align:left" onclick="clearAll()">🗑 ล้างข้อมูลทั้งหมด</button>'
+ +'<h2>เพิ่มเติม</h2><button style="width:100%;text-align:left;margin-bottom:8px" onclick="copyText(JSON.stringify(S.trips),\'คัดลอกข้อมูลสำรองแล้ว\',true)">'+IC('copy')+'คัดลอกข้อมูลสำรอง</button><button style="width:100%;text-align:left;margin-bottom:8px" onclick="openImport()">'+IC('imp')+'นำเข้าข้อมูลสำรอง</button><button class="danger" style="width:100%;text-align:left" onclick="clearAll()">'+IC('trash')+'ล้างข้อมูลทั้งหมด</button>'
  +'<h2>เกี่ยวกับ</h2><div class="mute">เวอร์ชันทดลอง ข้อมูลเก็บในเครื่องนี้เท่านั้น</div>';
 }
 /* ---- PromptPay QR ---- */
@@ -762,7 +766,7 @@ function viewMem(t){
   if(!t.members.length)h+='<div class="empty">ยังไม่มีสมาชิก</div>';
   if(t.members.length)h+='<div class="card mlist">'+t.members.map(function(m){return '<button type="button" class="mrow" onclick="openMem(\''+m.id+'\')">'+av(t,m.id)+'<span class="grow mtx"><b>'+esc(m.name)+'</b><small>'+bkName(m.bank)+' · '+(m.pp?esc(m.pp):'ยังไม่ใส่เลขบัญชี')+'</small></span><svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>'}).join('')+'</div>';
   h+='<h2>ตั้งค่าทริป</h2><div class="card setc"><div class="row" style="gap:10px;align-items:center"><span class="gi"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.2c-.5-.8-1.5-1.2-2.8-1.2-1.7 0-2.8.8-2.8 2s1 1.7 2.8 2 2.8.8 2.8 2-1.1 2-2.8 2c-1.3 0-2.3-.4-2.8-1.2M12 6.5V8M12 16v1.5"/></svg></span><div class="grow"><b>สกุลเงินของทริปนี้</b><div class="mute" style="font-size:12px">ใช้กับทุกรายการและยอดทั้งหมดในทริปนี้</div></div></div><select id="tcur" onchange="rateUi()" style="margin-top:8px">'+curOpts(t.cur)+'</select><div class="mute" id="trl" style="margin:10px 0 6px">1 '+t.cur+' = ? '+t.cur+'</div><input id="trate" type="number" inputmode="decimal" step="any" value="1"><div class="mute" id="trs" style="font-size:12px;margin-top:6px"></div><div class="mute" style="font-size:12px;margin-top:6px">เลือกสกุลใหม่แล้วแอพดึงเรตล่าสุดให้เอง (แก้เองได้) · เรต = 1 หน่วยสกุลเดิมเท่ากับกี่หน่วยสกุลใหม่ เช่น 1 THB = 4.2 JPY ใส่ 4.2 · ใส่ 1 = เปลี่ยนแค่ชื่อสกุลเงิน ไม่แปลงยอด</div><button class="pri" style="width:100%;margin-top:10px" onclick="chgCur()">เปลี่ยนสกุลเงิน</button></div>';
-  h+='<button class="danger" style="width:100%;margin-top:8px" onclick="delTrip()">🗑 ลบทริปนี้</button>';
+  h+='<button class="danger" style="width:100%;margin-top:8px" onclick="delTrip()">'+IC('trash')+'ลบทริปนี้</button>';
   return h;
 }
 function showTripSheet(){
