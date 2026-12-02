@@ -573,7 +573,7 @@ function fxAuto(force){var t=trip(),sel=document.getElementById('fxc');if(!sel)r
   fxCalc()},force)}
 var D=null;
 function openExpense(id){
-  var t=trip();if(t.members.length<2){toast('เพิ่มสมาชิกอย่างน้อย 2 คนก่อน');S.tab='mem';render();return}
+  var t=trip();if(t.members.length<2){toast('เพิ่มสมาชิกอย่างน้อย 2 คนก่อน');return}
   var e=id&&t.expenses.find(function(x){return x.id===id});
   D=e?JSON.parse(JSON.stringify(e)):{id:uid(),title:'',amt:'',paid:t.members[0].id,type:'EQUAL',tag:'',sp:{}};
   if(!e)t.members.forEach(function(m){D.sp[m.id]=1});
