@@ -28,7 +28,7 @@ header{padding:max(16px,env(safe-area-inset-top,0px)) 16px 8px;display:flex;alig
 h1{font-family:"Prompt","Anuphan",system-ui,sans-serif;font-weight:700;font-size:22px;margin:0;flex:1;line-height:1.3}
 h1 .mute{font-family:"Anuphan",system-ui,sans-serif}
 h2{font-size:15px;margin:20px 0 8px;color:var(--mute);font-weight:600}
-main{flex:1;padding:0 16px 96px}
+main{flex:1;padding:0 16px 116px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px}
 .row{display:flex;align-items:center;gap:10px}
 .grow{flex:1;min-width:0}
@@ -48,9 +48,15 @@ button.addb::before{content:"";width:16px;height:16px;flex:none;background:curre
 input[type=checkbox]{width:22px;min-height:22px;height:22px;accent-color:var(--ac)}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px)}
 nav div{display:flex;width:100%;max-width:var(--w)}
-nav button{flex:1;background:none;border-radius:0;padding:12px 0;color:var(--mute)}
-nav button.on{color:var(--ac)}nav svg{width:26px;height:26px;display:block;margin:0 auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}nav button.on svg{stroke-width:2.4}
-.fab{position:fixed;right:max(16px,calc(50% - var(--w)/2 + 16px));bottom:calc(76px + env(safe-area-inset-bottom,0px));box-shadow:0 4px 14px rgba(0,0,0,.25);border-radius:28px;padding:12px 20px}
+nav button{flex:1;background:none;border-radius:0;padding:8px 0 6px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:62px}
+nav button i{display:grid;place-items:center;width:58px;height:32px;border-radius:16px;transition:background-color .25s ease,box-shadow .25s ease,transform .25s cubic-bezier(.3,1.5,.5,1),color .2s ease}
+nav button span{font-size:11.5px;font-weight:600;line-height:1.2;white-space:nowrap}
+nav button.on{color:var(--ac);font-weight:700}
+nav button.on i{background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--acink);box-shadow:0 4px 14px var(--glow),0 0 0 1px rgba(255,255,255,.08) inset;animation:navpop .35s cubic-bezier(.3,1.6,.5,1)}
+nav button.on span{font-weight:800}
+nav button:not(.on):hover i{background:var(--soft)}
+@keyframes navpop{0%{transform:scale(.8)}100%{transform:scale(1)}}nav svg{width:26px;height:26px;display:block;margin:0 auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}nav button.on svg{stroke-width:2.4}
+.fab{position:fixed;right:max(16px,calc(50% - var(--w)/2 + 16px));bottom:calc(86px + env(safe-area-inset-bottom,0px));box-shadow:0 4px 14px rgba(0,0,0,.25);border-radius:28px;padding:12px 20px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
 .chip{padding:6px 12px;min-height:34px;border-radius:20px;font-size:14px}
 .chip.on{background:var(--ac);color:var(--acink)}
@@ -687,7 +693,7 @@ function render(){
     if(S.tab==='exp')h+=viewExp(t);else if(S.tab==='bal')h+=viewBal(t);else h+=viewMem(t);
     h+='</main>';
     if(S.tab==='exp')h+='<button class="pri fab" onclick="openExpense()">+ เพิ่มรายการ</button>';
-    h+='<nav><div>'+[['exp','<svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.1"/><circle cx="4.5" cy="12" r="1.1"/><circle cx="4.5" cy="18" r="1.1"/></svg>','รายการจ่าย'],['bal','<svg viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg>','สรุปยอด'],['mem','<svg viewBox="0 0 24 24"><g transform="translate(-1.4 -1.8) scale(.84)"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2c2.4.3 4 2.2 4 5"/></g><g transform="translate(17.6 17.6)" stroke-width="1.6"><circle r="3"/><circle r="1" stroke-width="1.3"/><path d="M0-3.1V-4.9M0 3.1V4.9M-3.1 0H-4.9M3.1 0H4.9M-2.2-2.2l-1.3-1.3M2.2 2.2l1.3 1.3M2.2-2.2l1.3-1.3M-2.2 2.2l-1.3 1.3" stroke-width="1.9"/></g></svg>','สมาชิกและตั้งค่า']].map(function(x){return '<button aria-label="'+x[2]+'" class="'+(S.tab===x[0]?'on':'')+'" onclick="go(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')+'</div></nav>';
+    h+='<nav><div>'+[['exp','<svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.1"/><circle cx="4.5" cy="12" r="1.1"/><circle cx="4.5" cy="18" r="1.1"/></svg>','รายการจ่าย'],['bal','<svg viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg>','สรุปยอด'],['mem','<svg viewBox="0 0 24 24"><g transform="translate(-1.4 -1.8) scale(.84)"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2c2.4.3 4 2.2 4 5"/></g><g transform="translate(17.6 17.6)" stroke-width="1.6"><circle r="3"/><circle r="1" stroke-width="1.3"/><path d="M0-3.1V-4.9M0 3.1V4.9M-3.1 0H-4.9M3.1 0H4.9M-2.2-2.2l-1.3-1.3M2.2 2.2l1.3 1.3M2.2-2.2l1.3-1.3M-2.2 2.2l-1.3 1.3" stroke-width="1.9"/></g></svg>','สมาชิกและตั้งค่า']].map(function(x){return '<button aria-label="'+x[2]+'" class="'+(S.tab===x[0]?'on':'')+'" onclick="go(\''+x[0]+'\')"><i>'+x[1]+'</i><span>'+({exp:'รายการจ่าย',bal:'สรุปยอด',mem:'สมาชิก'})[x[0]]+'</span></button>'}).join('')+'</div></nav>';
   }
   document.getElementById('app').innerHTML=h;pgAnim();
   if(S.modal==='trip')showTripSheet();
