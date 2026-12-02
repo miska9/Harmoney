@@ -69,6 +69,9 @@ input,select{background:color-mix(in srgb,var(--card) 58%,transparent);border-co
 @media (prefers-reduced-transparency:reduce){body::before{display:none}.card,.sec,nav,.sheet,.sheet>div,input,select{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.card,.sec{background:var(--card)}nav{background:var(--card)}.sheet>div{background:var(--bg)}input,select{background:var(--card)}}
 .ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px;margin-right:8px;flex:none}
 .ghost .ic,.mute>.ic{margin:0}
+.pfn{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pfs{min-height:calc(2 * 1.55em)}
+.pfs>div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 input[type=checkbox]{width:22px;min-height:22px;height:22px;accent-color:var(--ac)}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px)}
 nav div{display:flex;width:100%;max-width:var(--w)}
@@ -355,7 +358,7 @@ function setTheme(v){ST.theme=v;saveST();applyTheme();refreshSb()}
 function setDefCur(v){ST.cur=v;saveST()}
 function clearAll(){askConfirm('ลบทริปและข้อมูลทั้งหมดถาวร?',function(){S.trips=[];S.cur=null;save();closeSb();render()},'ข้อมูลทุกทริปในเครื่องนี้จะหายถาวร กู้คืนไม่ได้ แนะนำให้คัดลอกข้อมูลสำรองไว้ก่อน','ลบทั้งหมด',true)}
 function profCard(){var p=ST.profile;
- return '<div class="card row" onclick="openProfile()" style="cursor:pointer">'+pav(p,48)+'<div class="grow"><b>'+(p.name?esc(p.name):'ตั้งชื่อโปรไฟล์')+'</b><div class="mute">'+(p.pp?bkName(p.bank)+' '+esc(p.pp):'แตะเพื่อแก้ไขโปรไฟล์')+'</div></div><span class="mute">'+IC('pen')+'</span></div>'}
+ return '<div class="card row" onclick="openProfile()" style="cursor:pointer">'+pav(p,48)+'<div class="grow"><b class="pfn">'+(p.name?esc(p.name):'ตั้งชื่อโปรไฟล์')+'</b><div class="mute pfs">'+(p.pp?'<div>'+bkName(p.bank)+'</div><div>'+esc(p.pp)+'</div>':'<div>แตะเพื่อแก้ไขโปรไฟล์</div>')+'</div></div><span class="mute">'+IC('pen')+'</span></div>'}
 var PD=null;
 function openProfile(){PD=JSON.parse(JSON.stringify(ST.profile));PD.color=PD.color||0;drawProfile()}
 function closeProfile(){var o=document.getElementById('pf');if(o)o.remove()}
