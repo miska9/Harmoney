@@ -261,7 +261,7 @@ function tk(e){return tg(e)||e.title}
 function uTxt(t){return t.cur==='THB'?'บาท':t.cur}
 var CHK='<svg class="cis" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 var IMGI='<svg class="cis" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg>';
-function logoSvg(s){return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 1024 1024" style="flex:none" aria-hidden="true"><defs><linearGradient id="lgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b4bff"/><stop offset="1" stop-color="#8a5cff"/></linearGradient></defs><rect width="1024" height="1024" rx="230" fill="url(#lgg)"/><path d="M497 238A300 300 0 0 0 497 838Z" fill="#fff"/><path d="M527 186A300 300 0 0 1 527 786Z" fill="#cfc8ff"/></svg>'}
+var LGN=0;function logoSvg(s){var g='lgg'+(++LGN);return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 1024 1024" style="flex:none;color:#fff" aria-hidden="true"><defs><linearGradient id="'+g+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b4bff"/><stop offset="1" stop-color="#8a5cff"/></linearGradient></defs><rect width="1024" height="1024" rx="230" fill="#6d4aff"/><rect width="1024" height="1024" rx="230" fill="url(#'+g+')"/><path d="M497 238A300 300 0 0 0 497 838Z" fill="#fff"/><path d="M527 186A300 300 0 0 1 527 786Z" fill="#cfc8ff"/></svg>'}
 function recOf(t,id){var g={},order=[],S=0,P=0,R=0,pa=0;
  t.expenses.forEach(function(e){var o=owes(e,t),k=tk(e);
   if(o[id]!==undefined){if(!g[k]){g[k]={sum:0,items:[],tagged:!!tg(e)};order.push(k)}g[k].sum=r2(g[k].sum+o[id]);g[k].items.push({n:e.title,v:o[id],by:pnames(t,e)});S+=o[id]}
