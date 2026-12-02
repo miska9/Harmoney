@@ -168,6 +168,10 @@ button.fxb:disabled{opacity:.4;box-shadow:none;transform:none}
 .mtx b{font-size:15px}
 .mtx small{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mrow .chev{color:var(--mute);flex:none}
+body{overflow-wrap:break-word}
+.grow,.card>*,.row>*,.mtx,main span,.sheet span{min-width:0}
+header h1{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header h1 .mute{overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -487,7 +491,7 @@ function newTrip(){
 }
 function addMember(){
   var i=document.getElementById('mn'),t=trip(),dup=0,add=0;
-  i.value.split(',').forEach(function(s){var n=s.trim();if(!n)return;if(t.members.some(function(m){return m.name===n})){dup++;return}t.members.push({id:uid(),name:n,pp:'',icon:t.members.length%AVS.length});add++});
+  i.value.split(',').forEach(function(s){var n=s.trim();if(!n)return;if(t.members.some(function(m){return m.name.toLowerCase()===n.toLowerCase()})){dup++;return}t.members.push({id:uid(),name:n,pp:'',icon:t.members.length%AVS.length});add++});
   if(dup)toast('ข้ามชื่อที่ซ้ำ ('+dup+')');if(!add&&!dup)return;save();render();
   setTimeout(function(){var e=document.getElementById('mn');if(e)e.focus()},0);
 }
