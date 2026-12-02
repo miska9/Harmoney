@@ -112,6 +112,30 @@ border:1px solid rgba(255,255,255,.28);box-shadow:0 24px 60px rgba(0,0,0,.35),in
 .sb>aside h2{margin:18px 4px 8px}
 .sb>aside .mute{opacity:1}
 .sb>aside .ghost.sm{border-radius:50%;width:36px;min-height:36px;padding:0;background:rgba(255,255,255,.14);background:color-mix(in srgb,var(--card) 50%,transparent)}
+/* ---- balance tab: stand-out ---- */
+main h2{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:16px;font-weight:700;margin:22px 2px 10px}
+main h2::before{content:"";width:5px;height:18px;border-radius:4px;background:linear-gradient(180deg,var(--ac),var(--ac2));flex:none}
+main>.rc{background:linear-gradient(160deg,rgba(255,255,255,.1),transparent 60%),var(--card);background:linear-gradient(160deg,color-mix(in srgb,var(--ac) 26%,var(--card)),color-mix(in srgb,var(--ac) 8%,var(--card)));border:1.5px solid var(--ac);border-radius:24px;padding:18px 18px 16px;box-shadow:0 10px 28px var(--glow),0 0 0 4px color-mix(in srgb,var(--ac) 14%,transparent)}
+main>.rc>div:first-child b{font-size:17px;color:var(--ink)}
+main>.rc .rl{padding:7px 0;font-size:15px}
+main>.rc .rl .cis{color:var(--ac);width:19px;height:19px;margin-right:8px}
+main>.rc .rd{border-top:1.5px dashed color-mix(in srgb,var(--ac) 55%,transparent)}
+main>.rc .rl[style*="font-size:18px"]{background:var(--ac);color:var(--acink);margin:6px -8px 0;padding:11px 14px;border-radius:16px;font-size:20px!important;box-shadow:0 6px 16px var(--glow)}
+.card.pc{border-left:6px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.card.pc.pos{border-left-color:var(--pos);background:linear-gradient(90deg,color-mix(in srgb,var(--pos) 18%,var(--card)),var(--card) 55%)}
+.card.pc.neg{border-left-color:var(--neg);background:linear-gradient(90deg,color-mix(in srgb,var(--neg) 18%,var(--card)),var(--card) 55%)}
+.card.pc>.row>b.grow{font-size:17px}
+.card.pc .nb{border-radius:14px;padding:6px 14px;border:1.5px solid currentColor}
+.card.pc .nb b{font-size:19px;font-weight:800}
+.card.pc .nb.pos{background:color-mix(in srgb,var(--pos) 22%,transparent)}
+.card.pc .nb.neg{background:color-mix(in srgb,var(--neg) 22%,transparent)}
+.card.pc .ps b{font-size:17px}
+.card.pc .tag{background:color-mix(in srgb,var(--ac) 20%,var(--card));color:var(--ink);border:1px solid color-mix(in srgb,var(--ac) 50%,transparent);font-weight:600}
+.card:has(>.pay){border:1.5px solid var(--ac);border-radius:22px;background:linear-gradient(160deg,color-mix(in srgb,var(--ac) 14%,var(--card)),var(--card));box-shadow:0 8px 22px var(--glow)}
+.pay .neg{font-size:20px;font-weight:800}
+.card.pc.pos,.card.pc.neg{color:var(--ink)}
+.card.pc .nb.pos{color:var(--pos)}
+.card.pc .nb.neg{color:var(--neg)}
 </style>
 </head>
 <body>
@@ -563,7 +587,7 @@ function viewExp(t){
 }
 function nz(x){return Math.abs(x)<0.005?'–':fmt(x)}
 function personCard(t,m,b){var r=recOf(t,m.id),n=r2(b[m.id]),idle=r.P<0.005&&r.S<0.005,cls=idle?'':n>0.004?'pos':n<-0.004?'neg':'',lab=idle?'ไม่มียอด':n>0.004?'รอรับ':n<-0.004?'ต้องโอน':'เคลียร์แล้ว',val=idle?'–':(Math.abs(n)<0.005?'✓':(n>0?'+':'−')+fmt(Math.abs(n)));
- return '<div class="card" style="cursor:pointer" onclick="showRec(\''+m.id+'\')"><div class="row">'+av(t,m.id)+'<b class="grow">'+esc(m.name)+'</b><span class="nb '+cls+'"><small>'+lab+'</small><b>'+val+'</b></span></div><div class="ps"><div><small>จ่ายไป</small><b>'+nz(r.P)+'</b></div><div><small>ส่วนที่ต้องจ่าย</small><b>'+nz(r.S)+'</b></div>'+(r.R>0.004?'<div><small>เศษปัดขึ้นที่ได้</small><b>+'+fmt(r.R)+'</b></div>':'')+'</div>'+tagsOf(t,m.id)+'</div>'}
+ return '<div class="card pc '+cls+'" style="cursor:pointer" onclick="showRec(\''+m.id+'\')"><div class="row">'+av(t,m.id)+'<b class="grow">'+esc(m.name)+'</b><span class="nb '+cls+'"><small>'+lab+'</small><b>'+val+'</b></span></div><div class="ps"><div><small>จ่ายไป</small><b>'+nz(r.P)+'</b></div><div><small>ส่วนที่ต้องจ่าย</small><b>'+nz(r.S)+'</b></div>'+(r.R>0.004?'<div><small>เศษปัดขึ้นที่ได้</small><b>+'+fmt(r.R)+'</b></div>':'')+'</div>'+tagsOf(t,m.id)+'</div>'}
 function viewBal(t){
   if(!t.expenses.length)return '<div class="card empty" style="padding:28px 16px"><b>ยังไม่มียอดเงิน</b><div class="mute" style="margin-top:6px">เพิ่มรายการค่าใช้จ่าย แล้วสรุปยอดจะแสดงที่นี่</div></div>';
   var b=balances(t),tr=simplify(b),h=tripRecHtml(t)+'<h2>ใครจ่ายเท่าไหร่</h2>';
