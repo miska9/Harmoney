@@ -528,7 +528,7 @@ var CFcb=null;
 function askConfirm(msg,cb,detail,ok,danger){CFcb=cb;var o=document.getElementById('cf');if(o)o.remove();var s=document.createElement('div');s.className='sheet';s.id='cf';s.style.zIndex=10;s.innerHTML='<div><h1 style="margin-bottom:8px">'+msg+'</h1>'+(detail?'<div class="mute" style="margin-bottom:14px">'+detail+'</div>':'')+'<div class="row"><button class="grow" onclick="document.getElementById(\'cf\').remove()">ยกเลิก</button><button class="grow '+(danger?'danger':'pri')+'" onclick="document.getElementById(\'cf\').remove();CFcb()">'+(ok||'ยืนยัน')+'</button></div></div>';document.body.appendChild(s)}
 
 /* ---- views ---- */
-var CATS=['ค่าอาหาร','เครื่องดื่ม','ค่าเดินทาง','ค่าที่พัก','ค่าน้ำมัน','ช้อปปิ้ง'];
+var CATS=['ค่าอาหาร','เครื่องดื่ม','ค่าเดินทาง','ค่าที่พัก','ค่าน้ำมัน','ช้อปปิ้ง','อื่นๆ'];
 function render(){
   var h='',t=trip(),o=document.getElementById('sh');
   if(o)o.remove();
