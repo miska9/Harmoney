@@ -47,6 +47,12 @@ button.addb{display:inline-flex;align-items:center;justify-content:center;gap:6p
 button.addb::before{content:"";width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center/contain no-repeat}
 button.fab:disabled{opacity:.4;box-shadow:none;cursor:not-allowed;filter:saturate(.5)}
 button.fab:disabled:active{transform:none}
+.sbar{position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom,0px));margin:14px -16px calc(-16px - env(safe-area-inset-bottom,0px));padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));gap:10px;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -12px 24px -10px rgba(0,0,0,.28);z-index:2}
+@supports (background:color-mix(in srgb,red 50%,blue)){.sbar{background:color-mix(in srgb,var(--bg) 95%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}}
+.sbar button{min-height:48px;border-radius:14px;font-weight:700;font-size:16px}
+.sbar .cn{flex:1;background:var(--soft);color:var(--ink)}
+.sbar .sv{flex:1.7;box-shadow:0 6px 18px var(--glow)}
+.sbar .danger{flex:0 0 auto;padding:0 16px}
 input[type=checkbox]{width:22px;min-height:22px;height:22px;accent-color:var(--ac)}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px)}
 nav div{display:flex;width:100%;max-width:var(--w)}
@@ -772,7 +778,7 @@ function renderModal(){
     if(on&&D.type!=='EQUAL')h+='<input data-sp="'+m.id+'" type="number" inputmode="decimal" value="'+esc(D.sp[m.id])+'" oninput="updRem()" placeholder="'+(D.type==='EXACT'?u:'ส่วน')+'" style="width:96px">';
     h+='</div>';
   });
-  h+='<div id="rem" class="mute" style="margin-top:8px"></div></div><div style="height:2px"></div><div class="row" style="margin-top:10px;position:sticky;bottom:0;background:var(--bg);padding:10px 0 calc(4px + env(safe-area-inset-bottom,0px))">'+(D.edit?'<button class="danger" onclick="delExpense(\''+D.id+'\')">ลบ</button>':'')+'<button class="grow" onclick="S.modal=null;render()">ยกเลิก</button><button class="grow pri" onclick="saveExpense()">บันทึก</button></div></div>';
+  h+='<div id="rem" class="mute" style="margin-top:8px"></div></div><div style="height:2px"></div><div class="row sbar">'+(D.edit?'<button class="danger" onclick="delExpense(\''+D.id+'\')">ลบ</button>':'')+'<button class="grow cn" onclick="S.modal=null;render()">ยกเลิก</button><button class="grow pri sv" onclick="saveExpense()">บันทึก</button></div></div>';
   s.innerHTML=h;document.body.appendChild(s);if(sc)s.firstChild.scrollTop=sc;updRem();
 }
 render();
