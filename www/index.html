@@ -144,6 +144,13 @@ button.fxb.op:hover{box-shadow:0 4px 14px var(--glow)}
 button.fxb:active{transform:scale(.95)}
 button.fxb.spin svg{animation:fxspin .8s cubic-bezier(.4,0,.2,1)}
 @keyframes fxspin{to{transform:rotate(360deg)}}
+.seg2{display:flex;gap:4px;padding:4px;margin:10px 0 8px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+.seg2 button{flex:1;border:0;border-radius:999px;padding:8px 6px;font-size:13px;font-weight:700;background:transparent;color:var(--mute);box-shadow:none;transition:background .2s,color .2s,transform .15s}
+.seg2 button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--acink);box-shadow:0 3px 10px var(--glow);animation:segpop .28s cubic-bezier(.3,1.4,.5,1)}
+.seg2 button:not(.on):active{transform:scale(.96)}
+.sec.anim>:not(.sh):not(.seg2){animation:segin .26s ease}
+@keyframes segpop{from{transform:scale(.9)}to{transform:scale(1)}}
+@keyframes segin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -523,7 +530,7 @@ function syncD(){
   document.querySelectorAll('[data-sp]').forEach(function(el){if(D.sp[el.dataset.sp]!==undefined)D.sp[el.dataset.sp]=el.value});
   if(D.multi){D.payers=D.payers||{};document.querySelectorAll('[data-pay]').forEach(function(el){D.payers[el.dataset.pay]=el.value})}
 }
-function togMulti(){syncD();D.multi=!D.multi;if(D.multi){D.payers={};var a=parseFloat(D.amt)||0;D.payers[D.paid]=a?String(a):''}else{if(D.payers){var best=null,bv=-1,k;for(k in D.payers){var v=parseFloat(D.payers[k])||0;if(v>bv){bv=v;best=k}}if(best)D.paid=best}D.payers=null}renderModal()}
+function togMulti(){syncD();D.multi=!D.multi;if(D.multi){D.payers={};var a=parseFloat(D.amt)||0;D.payers[D.paid]=a?String(a):''}else{if(D.payers){var best=null,bv=-1,k;for(k in D.payers){var v=parseFloat(D.payers[k])||0;if(v>bv){bv=v;best=k}}if(best)D.paid=best}D.payers=null}D.anim=1;renderModal();D.anim=0}
 function togSp(id,on){
   syncD();
   if(on)D.sp[id]=D.type==='EXACT'?'':1;else delete D.sp[id];
@@ -692,7 +699,7 @@ function renderModal(){
   h+='<div class="row" style="margin:6px 0"><input id="ea" type="number" inputmode="decimal" oninput="updRem()" style="font-size:24px;font-weight:700;min-height:56px" placeholder="จำนวนเงิน ('+t.cur+')" value="'+esc(D.amt)+'"></div>';
   h+=fxHtml(t);
   var u=uTxt(t);
-  h+='<div class="sec s1"><div class="sh"><span class="sn">1</span><div class="grow"><b>ใครจ่ายเงินไปก่อน</b><div class="mute sub">คนที่ควักเงินจ่ายให้ร้านจริงๆ</div></div><button class="sm" onclick="togMulti()">'+(D.multi?'จ่ายคนเดียว':'จ่ายหลายคน')+'</button></div>';
+  h+='<div class="sec s1'+(D.anim?' anim':'')+'"><div class="sh"><span class="sn">1</span><div class="grow"><b>ใครจ่ายเงินไปก่อน</b><div class="mute sub">คนที่ควักเงินจ่ายให้ร้านจริงๆ</div></div></div><div class="seg2" role="tablist"><button type="button" role="tab" aria-selected="'+(!D.multi)+'" class="'+(D.multi?'':'on')+'" onclick="'+(D.multi?'togMulti()':'')+'">จ่ายคนเดียว</button><button type="button" role="tab" aria-selected="'+(!!D.multi)+'" class="'+(D.multi?'on':'')+'" onclick="'+(D.multi?'':'togMulti()')+'">จ่ายหลายคน</button></div>';
   if(!D.multi)h+='<select id="ep">'+t.members.map(function(m){return '<option value="'+m.id+'"'+(m.id===D.paid?' selected':'')+'>'+esc(m.name)+'</option>'}).join('')+'</select>';
   else{h+='<div class="colh">จ่ายไป ('+u+')</div>';t.members.forEach(function(m){h+='<div class="row" style="padding:4px 0"><span class="grow">'+esc(m.name)+'</span><input data-pay="'+m.id+'" type="number" inputmode="decimal" value="'+esc((D.payers&&D.payers[m.id])||'')+'" oninput="updRem()" placeholder="0" style="width:120px"></div>'});h+='<div id="prem" class="mute" style="margin-top:4px"></div>'}
   h+='</div>';
