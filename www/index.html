@@ -778,6 +778,7 @@ function showTripSheet(){
   document.body.appendChild(s);document.getElementById('tc').value=ST.cur;setTimeout(function(){document.getElementById('tn').focus()},0);
 }
 function renderModal(){
+  if(!trip()){S.modal=null;return}
   var old=document.getElementById('sh'),sc=old&&old.firstChild?old.firstChild.scrollTop:0;if(old)old.remove();
   var t=trip(),s=document.createElement('div');s.className='sheet';s.id='sh';
   var h='<div><h1 style="margin-bottom:12px">'+(D.edit?'แก้ไขรายการ':'เพิ่มรายการ')+'</h1>';
@@ -802,6 +803,10 @@ function renderModal(){
   h+='<div id="rem" class="mute" style="margin-top:8px"></div></div><div style="height:2px"></div><div class="row sbar">'+(D.edit?'<button class="danger" onclick="delExpense(\''+D.id+'\')">ลบ</button>':'')+'<button class="grow cn" onclick="S.modal=null;render()">ยกเลิก</button><button class="grow pri sv" onclick="saveExpense()">บันทึก</button></div></div>';
   s.innerHTML=h;document.body.appendChild(s);if(sc)s.firstChild.scrollTop=sc;updRem();
 }
+document.addEventListener('keydown',function(e){if(e.key!=='Escape'||e.defaultPrevented)return;var g=function(i){return document.getElementById(i)};
+  if(g('cf')){g('cf').remove();return}
+  if(g('rimg')){closeImg();return}if(g('qr')){closeQR();return}if(g('rec')){closeRec();return}if(g('imp')){closeImport();return}if(g('pf')){closeProfile();return}if(g('ms')){closeMS();return}
+  if(g('sh')){S.modal=null;render();return}if(g('sb'))closeSb()});
 render();
 </script>
 <script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&location.hostname!=='localhost'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
