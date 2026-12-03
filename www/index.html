@@ -223,7 +223,7 @@ header h1 .mute{overflow:hidden;text-overflow:ellipsis}
 var S={trips:[],cur:null,tab:'exp',modal:null};
 var KEY='quicksplit_v1';
 try{var raw=localStorage.getItem(KEY);if(raw)S.trips=fixTrips(JSON.parse(raw));}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S.trips));}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S.trips));}catch(e){}try{schedNotif()}catch(e){}}
 function uid(){return Math.random().toString(36).slice(2,9)}
 var MS='\u2063',ME='\u2064';
 function U(s){return MS+s+ME}
@@ -318,7 +318,7 @@ var EN={"คน": "people", "บ.": "THB", "ลบ": "Delete", "คน)": "peopl
 EN['สกุลเงินของทริปนี้']='Trip currency';EN['อัตราแลกเปลี่ยน']='Exchange rate';EN['เรต = 1 หน่วยสกุลเดิมเท่ากับกี่หน่วยสกุลใหม่ เช่น 1 THB = 4.2 JPY ให้ใส่ 4.2 · ใส่ 1 = เปลี่ยนแค่ชื่อสกุลเงิน ไม่แปลงยอด']='Rate = how many units of the new currency equal 1 unit of the old one, e.g. 1 THB = 4.2 JPY, enter 4.2 · Enter 1 = only change the currency label, amounts stay the same';EN['เปลี่ยนสกุลเงิน']='Change currency';EN['เปลี่ยนสกุลเงินของทริปนี้?']='Change this trip\'s currency?';EN['เปลี่ยนเฉพาะชื่อสกุลเงิน ยอดทุกรายการไม่เปลี่ยน']='Only the currency label changes; amounts stay the same';EN['เปลี่ยน']='Change';EN['สกุลเงินเหมือนเดิม']='Currency unchanged';EN['เปลี่ยนสกุลเงินแล้ว']='Currency changed';EN['กสิกรไทย']='Kasikornbank (KBank)';EN['ธ.กสิกรไทย']='Kasikornbank (KBank)';EN['ไทยพาณิชย์']='SCB';EN['ธ.ไทยพาณิชย์']='SCB';EN['กรุงเทพ']='Bangkok Bank';EN['ธ.กรุงเทพ']='Bangkok Bank';EN['กรุงไทย']='Krungthai';EN['ธ.กรุงไทย']='Krungthai';EN['กรุงศรีอยุธยา']='Krungsri';EN['ธ.กรุงศรีอยุธยา']='Krungsri';EN['ทหารไทยธนชาต (ttb)']='ttb';EN['ธ.ทหารไทยธนชาต (ttb)']='ttb';EN['ออมสิน']='GSB';EN['ธ.ออมสิน']='GSB';EN['ซีไอเอ็มบี ไทย']='CIMB Thai';EN['ธ.ซีไอเอ็มบี ไทย']='CIMB Thai';EN['ยูโอบี']='UOB';EN['ธ.ยูโอบี']='UOB';EN['เกียรตินาคินภัทร']='KKP';EN['ธ.เกียรตินาคินภัทร']='KKP';EN['แลนด์ แอนด์ เฮ้าส์']='LH Bank';EN['ธ.แลนด์ แอนด์ เฮ้าส์']='LH Bank';EN['ทิสโก้']='TISCO';EN['ธ.ทิสโก้']='TISCO';EN['อาคารสงเคราะห์']='GH Bank';EN['ธ.อาคารสงเคราะห์']='GH Bank';EN['ธ.ก.ส.']='BAAC';EN['ธนาคารอื่น ๆ']='Other bank';EN['ID / อีเมล / เลขบัญชีผู้รับ (ไม่บังคับ)']='ID / email / account no. (optional)';EN['ID / อีเมล / เลขบัญชี']='ID / email / account no.';EN['แปลงจากสกุลเงินอื่น']='Convert from another currency';EN['จำนวนในสกุลนั้น']='Amount';EN['เรตแลกเปลี่ยน']='Rate';EN['ใส่อัตราแลกเปลี่ยนให้ถูกต้อง']='Enter a valid exchange rate';EN['ปิดตัวแปลง']='Close converter';EN['กำลังดึงเรตล่าสุด…']='Fetching latest rate…';EN['ดึงเรตไม่ได้ ใช้เรตที่บันทึกไว้เมื่อ ']='Could not fetch; using rate saved ';EN['เรตอัตโนมัติ · อัปเดต ']='Live rate · updated ';EN['ดึงเรตไม่ได้ (ออฟไลน์?) ใส่เรตเองได้']='Could not fetch (offline?) – enter the rate yourself';EN['ใช้เรตที่บันทึกไว้ในเครื่อง']='Using rate saved on this device';EN['🔄 อัปเดตเรต']='🔄 Refresh rate';EN['ใส่อัตราแลกเปลี่ยนก่อน']='Enter the exchange rate first';EN['เลือกสกุลใหม่แล้วแอพดึงเรตล่าสุดให้เอง (แก้เองได้) · เรต = 1 หน่วยสกุลเดิมเท่ากับกี่หน่วยสกุลใหม่ เช่น 1 THB = 4.2 JPY ใส่ 4.2 · ใส่ 1 = เปลี่ยนแค่ชื่อสกุลเงิน ไม่แปลงยอด']='Pick the new currency and the latest rate is filled in automatically (editable) · Rate = how many units of the new currency equal 1 of the old one, e.g. 1 THB = 4.2 JPY → enter 4.2 · Enter 1 = only change the label, amounts stay the same';EN['เรตประมาณการ (ไม่มีเน็ต) ตรวจสอบหรือแก้เองก่อนใช้']='Estimated rate (offline) – check or edit before using';EN['อัปเดตเรต']='Refresh rate';EN['ใช้ยอดนี้']='Use this amount';EN['ใส่ยอดในช่องจำนวนเงินแล้ว']='Amount filled in';EN['สมาชิกในทริป']='Trip members';EN['ตั้งค่าทริป']='Trip settings';EN['ใช้กับทุกรายการและยอดทั้งหมดในทริปนี้']='Applies to every expense and balance in this trip';EN['ช่องทางรับเงิน']='Payment method';EN['ลบสมาชิก']='Remove member';EN['เสร็จสิ้น']='Done';EN['ออกจากทริป?']='from this trip?';EN['ยังไม่ใส่เลขบัญชี']='No account added';EN['สมาชิกและตั้งค่า']='Members & settings';EN['ลบสมาชิกนี้ไม่ได้']='Cannot remove this member';EN['ตกลง']='OK';EN['เป็นคนจ่ายเงินในรายการ: ']='Paid for expenses: ';EN[' · ให้แก้ผู้จ่ายในรายการเหล่านี้ก่อน']=' · change the payer there first';EN['มีการบันทึกโอนเงินที่เกี่ยวข้อง · ให้ลบรายการโอนนั้นก่อน']='Has recorded transfers · delete those transfers first';EN['ถูกระบุยอดเฉพาะหรือเป็นคนหารเพียงคนเดียวในรายการ: ']='Has a fixed amount or is the only person splitting: ';EN[' · ให้แก้รายการเหล่านี้ก่อน']=' · edit those expenses first';EN['จะตัดออกจากการหารใน ']='Will be removed from the split in ';EN[' รายการ: ']=' expenses: ';EN[' · ยอดของคนอื่นในรายการเหล่านี้จะหารใหม่']=' · shares of the others will be recalculated';EN['ลบสมาชิกแล้ว']='Member removed';EN['เริ่มด้วยการเพิ่มเพื่อนอย่างน้อย 2 คน']='Start by adding at least 2 friends';EN['ไปเพิ่มเพื่อน']='Add friends';
 EN['คัดลอกรหัสสำรองแล้ว']='Backup code copied';
 EN['เพิ่มสมาชิกอย่างน้อย 1 คนก่อน']='Add at least 1 member first';EN['เริ่มด้วยการเพิ่มสมาชิกอย่างน้อย 1 คน (จดคนเดียวก็ได้)']='Start by adding at least 1 member (solo tracking works too)';EN['ไปเพิ่มสมาชิก']='Add members';
-EN['กดย้อนกลับอีกครั้งเพื่อออก']='Press back again to exit';EN['เพื่อนที่บันทึกไว้']='Saved friends';EN['เพิ่มทั้งหมด']='Add all';EN['แตะชื่อเพื่อเพิ่มพร้อมเลขบัญชีที่จำไว้ ไม่ต้องกรอกซ้ำ']='Tap a name to add with the saved account number, no retyping';EN['ใส่เลขบัญชีที่บันทึกไว้ให้แล้ว']='Filled in the saved account';EN['ลบเฉพาะรายชื่อที่จำไว้ ไม่กระทบทริปที่มีอยู่']='Only removes the saved name; existing trips are unaffected';EN['ไม่พบชื่อที่ค้นหา']='No match';EN['ถ้าต้องการแค่บางคน ให้พิมพ์ค้นหาหรือแตะที่ชื่อทีละคน']='To add only some, search or tap names one by one';EN['เวอร์ชัน']='Version';EN['ส่งความเห็นให้ผู้พัฒนา']='Send feedback';EN['ข้อมูลเก็บในเครื่องนี้เท่านั้น']='Data is stored on this device only';EN['(ทดลอง)']='(beta)';EN['บัญชีรับเงิน']='Receiving account';EN['เลขบัญชี']='Account number';EN['เบอร์โทร / เลขบัตรประชาชน']='Phone / national ID';EN['เลขบัญชีธนาคารจะแสดงให้คัดลอก (QR ใช้ได้เฉพาะพร้อมเพย์)']='Bank account numbers can be copied (QR works with PromptPay only)';EN['เลขบัญชี / เบอร์พร้อมเพย์ (ไม่บังคับ)']='Account no. / PromptPay (optional)';EN['พร้อมเพย์ (PromptPay)']='PromptPay';var ENRE=new RegExp(Object.keys(EN).sort(function(a,b){return b.length-a.length}).map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('|'),'g');
+EN['กดย้อนกลับอีกครั้งเพื่อออก']='Press back again to exit';EN['เพื่อนที่บันทึกไว้']='Saved friends';EN['เพิ่มทั้งหมด']='Add all';EN['แตะชื่อเพื่อเพิ่มพร้อมเลขบัญชีที่จำไว้ ไม่ต้องกรอกซ้ำ']='Tap a name to add with the saved account number, no retyping';EN['ใส่เลขบัญชีที่บันทึกไว้ให้แล้ว']='Filled in the saved account';EN['ลบเฉพาะรายชื่อที่จำไว้ ไม่กระทบทริปที่มีอยู่']='Only removes the saved name; existing trips are unaffected';EN['ไม่พบชื่อที่ค้นหา']='No match';EN['ถ้าต้องการแค่บางคน ให้พิมพ์ค้นหาหรือแตะที่ชื่อทีละคน']='To add only some, search or tap names one by one';EN['เวอร์ชัน']='Version';EN['ส่งความเห็นให้ผู้พัฒนา']='Send feedback';EN['ข้อมูลเก็บในเครื่องนี้เท่านั้น']='Data is stored on this device only';EN['(ทดลอง)']='(beta)';EN['ครบกำหนดโอน']='Transfer due';EN['ตั้งวันครบกำหนดโอน']='Set transfer due date';EN['วันครบกำหนดโอนเงิน']='Transfer due date';EN['กำหนดโอนเงิน (ไม่บังคับ)']='Transfer due date (optional)';EN['ตั้งวันที่ทุกคนควรโอนให้ครบ แอปจะเตือนเมื่อถึงวันและหลังเลยวัน ถ้ายังมีคนค้างจ่าย']='Set the date everyone should have paid. The app reminds you on that day and after, if anyone still owes.';EN['ยังค้างค่าชำระอยู่นะ อย่าลืมไปเตือนเพื่อนด้วยล่ะ']='still has an unpaid share. Don\'t forget to remind your friend!';EN['คัดลอกข้อความเตือนแล้ว']='Reminder copied';EN['ตั้งวันครบกำหนดแล้ว']='Due date set';EN['ลบวันครบกำหนดแล้ว']='Due date removed';EN['เลือกวันที่ก่อน']='Pick a date first';EN['ลบกำหนด']='Remove date';EN['บัญชีรับเงิน']='Receiving account';EN['เลขบัญชี']='Account number';EN['เบอร์โทร / เลขบัตรประชาชน']='Phone / national ID';EN['เลขบัญชีธนาคารจะแสดงให้คัดลอก (QR ใช้ได้เฉพาะพร้อมเพย์)']='Bank account numbers can be copied (QR works with PromptPay only)';EN['เลขบัญชี / เบอร์พร้อมเพย์ (ไม่บังคับ)']='Account no. / PromptPay (optional)';EN['พร้อมเพย์ (PromptPay)']='PromptPay';var ENRE=new RegExp(Object.keys(EN).sort(function(a,b){return b.length-a.length}).map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('|'),'g');
 function tx(s){s=String(s);var en=ST.lang==='en';if(!en&&s.indexOf(MS)<0)return s;var out='',d=0,buf='',i,c;
  function flush(){out+=(d===0&&en)?buf.replace(ENRE,function(m){return EN[m]}):buf;buf=''}
  for(i=0;i<s.length;i++){c=s[i];if(c===MS){flush();d++}else if(c===ME){flush();if(d>0)d--}else buf+=c}
@@ -486,7 +486,7 @@ function makeRc(lines){var go=function(){try{openImg(rcImage(lines))}catch(e){to
  try{if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load('400 22px Anuphan'),document.fonts.load('700 22px Anuphan')]).then(go,go);return}}catch(e){}go()}
 function saveRcTrip(){makeRc(rcTrip(trip()))}
 function saveRcPerson(id){makeRc(rcPerson(trip(),id))}
-function fixTrips(a){if(!Array.isArray(a))return [];return a.filter(function(t){return t&&typeof t==='object'&&t.id&&t.title!==undefined}).map(function(t){t.title=String(t.title);t.cur=t.cur||'THB';
+function fixTrips(a){if(!Array.isArray(a))return [];return a.filter(function(t){return t&&typeof t==='object'&&t.id&&t.title!==undefined}).map(function(t){t.title=String(t.title);t.cur=t.cur||'THB';t.due=(typeof t.due==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(t.due))?t.due:'';
  t.members=Array.isArray(t.members)?t.members.filter(function(m){return m&&m.id}).map(function(m){m.name=String(m.name||'?');m.pp=m.pp||'';m.bank=m.bank||'';return m}):[];
  t.pays=Array.isArray(t.pays)?t.pays.filter(function(p){return p&&+p.amt>0}).map(function(p){p.amt=+p.amt;return p}):[];
  t.expenses=Array.isArray(t.expenses)?t.expenses.filter(function(e){return e&&e.id&&e.sp&&typeof e.sp==='object'&&+e.amt>=0}).map(function(e){e.amt=+e.amt;e.title=String(e.title||'');e.tag=e.tag||'';e.type=['EQUAL','EXACT','SHARES'].indexOf(e.type)>=0?e.type:'EQUAL';return e}):[];return t})}
@@ -550,8 +550,8 @@ function showMyQR(){qrSheet('QR รับเงินของฉัน',(ST.pro
 /* ---- actions ---- */
 function newTrip(){
   var n=document.getElementById('tn').value.trim();if(!n){toast('ใส่ชื่อทริปก่อน');return}
-  var t={id:uid(),title:n,cur:document.getElementById('tc').value||'THB',members:[],expenses:[],pays:[],created:Date.now()};
-  S.trips.unshift(t);S.cur=t.id;S.tab='exp';S.modal=null;save();render();
+  var t={id:uid(),title:n,cur:document.getElementById('tc').value||'THB',members:[],expenses:[],pays:[],created:Date.now(),due:(document.getElementById('td')||{}).value||''};
+  S.trips.unshift(t);S.cur=t.id;S.tab='exp';S.modal=null;save();render();if(t.due)notifAsk();
 }
 function addMember(){
   var i=document.getElementById('mn'),t=trip(),dup=0,add=0,saved=0;
@@ -728,6 +728,52 @@ function askConfirm(msg,cb,detail,ok,danger){CFcb=cb;var o=document.getElementBy
 
 /* ---- views ---- */
 var CATS=['ค่าอาหาร','เครื่องดื่ม','ค่าเดินทาง','ค่าที่พัก','ค่าน้ำมัน','ช้อปปิ้ง','อื่นๆ'];
+
+/* ---- transfer due date + reminders ---- */
+function L(a,b){return ST.lang==='en'?b:a}
+function isoToday(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function isoDiff(a,b){var p=function(s){var x=s.split('-');return Date.UTC(+x[0],+x[1]-1,+x[2])/864e5};return Math.round(p(a)-p(b))}
+function fmtDue(iso){var x=iso.split('-');return new Date(+x[0],+x[1]-1,+x[2]).toLocaleDateString(LC(),{day:'numeric',month:'short'})}
+function dueInfo(t){if(!t||!t.due)return null;var tr=simplify(balances(t)),debt={},order=[];
+  tr.forEach(function(x){if(!debt[x.from]){debt[x.from]=[];order.push(x.from)}debt[x.from].push(x)});
+  return {days:isoDiff(t.due,isoToday()),tr:tr,debt:debt,order:order,open:tr.length>0}}
+function dueBanner(t){var d=dueInfo(t),h='';
+  if(!t.due){return S.tab==='bal'&&t.expenses.length?'<button class="ghost" style="width:100%;margin-bottom:10px" onclick="openDue()">+ '+L('ตั้งวันครบกำหนดโอน','Set transfer due date')+'</button>':''}
+  var st=!d.open?(t.expenses.length?'✓ '+L('จ่ายครบแล้ว','All settled'):''):d.days>0?L('อีก '+d.days+' วัน','in '+d.days+' day'+(d.days>1?'s':'')):d.days===0?L('วันนี้','today'):L('เลยมา '+(-d.days)+' วัน','overdue by '+(-d.days)+' day'+(d.days<-1?'s':''));
+  h+='<div class="card row" style="padding:10px 14px"><span class="grow mute">'+L('ครบกำหนดโอน','Transfer due')+' <b style="color:var(--ink)">'+fmtDue(t.due)+'</b>'+(st?' · '+st:'')+'</span><button class="ghost sm" onclick="openDue()">'+L('แก้ไข','Edit')+'</button></div>';
+  if(d.open&&d.days<=0){
+    d.order.slice(0,3).forEach(function(id){var tot=0;d.debt[id].forEach(function(x){tot+=x.amt});
+      h+='<div class="card" style="border:1.5px solid var(--neg)"><div><b>'+esc(mname(t,id))+'</b> <span>ยังค้างค่าชำระอยู่นะ อย่าลืมไปเตือนเพื่อนด้วยล่ะ</span></div><div class="row" style="margin-top:8px"><span class="grow mute">'+L('ยอดค้างชำระ','Unpaid')+' <b class="neg">'+fmt(tot)+' '+esc(t.cur)+'</b></span><button class="sm" onclick="copyDue(\''+id+'\')">'+L('คัดลอกข้อความเตือน','Copy reminder')+'</button></div></div>'});
+    if(d.order.length>3)h+='<div class="mute" style="margin:-4px 2px 10px">'+L('และอีก '+(d.order.length-3)+' คนที่ยังค้างอยู่','and '+(d.order.length-3)+' more still owe')+'</div>'}
+  return h}
+function copyDue(id){var t=trip(),d=dueInfo(t);if(!d||!d.debt[id])return;var nm=mname(t,id),tot=0,ls=[];
+  d.debt[id].forEach(function(x){tot+=x.amt;ls.push(L('โอนให้ ','Pay ')+mname(t,x.to)+' '+fmt(x.amt))});
+  var txt=ST.lang==='en'?'Hey '+nm+', your share for "'+t.title+'" is still open ('+fmt(tot)+' '+t.cur+'). '+ls.join(', ')+'. Due '+fmtDue(t.due)+' - thanks!'
+   :'เฮ้ '+nm+' ค่าทริป "'+t.title+'" ยังค้างอยู่ '+fmt(tot)+' '+t.cur+' นะ '+ls.join(', ')+' ครบกำหนด '+fmtDue(t.due)+' ขอบคุณน้า 🙏';
+  copyText(txt,'คัดลอกข้อความเตือนแล้ว',true)}
+function closeDue(){var o=document.getElementById('due');if(o)o.remove()}
+function openDue(){closeDue();var t=trip();if(!t)return;var s=document.createElement('div');s.className='sheet';s.id='due';s.style.zIndex=9;
+ s.innerHTML='<div><h1 style="margin-bottom:8px">วันครบกำหนดโอนเงิน</h1><div class="mute" style="margin-bottom:10px">ตั้งวันที่ทุกคนควรโอนให้ครบ แอปจะเตือนเมื่อถึงวันและหลังเลยวัน ถ้ายังมีคนค้างจ่าย</div><input id="dued" type="date" value="'+(t.due||'')+'"><div class="row" style="margin-top:12px">'+(t.due?'<button onclick="saveDue(\'\')">ลบกำหนด</button>':'')+'<button class="grow" onclick="closeDue()">ยกเลิก</button><button class="grow pri" onclick="saveDue(document.getElementById(\'dued\').value)">บันทึก</button></div></div>';
+ document.body.appendChild(s)}
+function saveDue(v){var t=trip();if(!t)return;if(v&&!/^\d{4}-\d{2}-\d{2}$/.test(v)){toast('เลือกวันที่ก่อน');return}
+ t.due=v||'';save();closeDue();render();toast(v?'ตั้งวันครบกำหนดแล้ว':'ลบวันครบกำหนดแล้ว');if(v)notifAsk()}
+/* phone notifications (Android app only; web/iOS-web just shows the in-app banner) */
+function lnP(){var C=window.Capacitor,P=C&&C.Plugins;return (C&&C.isNativePlatform&&C.isNativePlatform()&&P&&P.LocalNotifications)||null}
+function notifAsk(){var P=lnP();if(!P)return;try{P.requestPermissions().then(function(){schedNotif()},function(){})}catch(e){}}
+var _sn=0;
+function schedNotif(){clearTimeout(_sn);_sn=setTimeout(schedNotifNow,600)}
+function hashId(s){var h=7;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%200000;return h}
+function schedNotifNow(){var P=lnP();if(!P)return;
+ try{P.getPending().then(function(r){var ids=(r.notifications||[]).map(function(n){return {id:n.id}});return ids.length?P.cancel({notifications:ids}):0}).then(function(){
+  var list=[],now=Date.now();
+  S.trips.forEach(function(t){var d=dueInfo(t);if(!d||!d.open)return;
+   var nm=d.order.map(function(id){return mname(t,id)});
+   var body=tx(nm[0]+(nm.length>1?L(' และอีก '+(nm.length-1)+' คน',' and '+(nm.length-1)+' more'):'')+' ยังค้างค่าชำระอยู่นะ อย่าลืมไปเตือนเพื่อนด้วยล่ะ');
+   var x=t.due.split('-');
+   for(var k=0;k<7;k++){var at=new Date(+x[0],+x[1]-1,+x[2]+k,9,0,0);if(at.getTime()<=now)continue;
+    list.push({id:hashId(t.id)*10+k,title:t.title,body:body,schedule:{at:at,allowWhileIdle:true}})}});
+  if(list.length)return P.schedule({notifications:list})}).catch(function(){})}catch(e){}}
+function homeDue(x){if(!x.due)return '';var d=dueInfo(x);return ' · '+(d.open&&d.days<0?'<span class="neg">'+L('เลยกำหนด','Overdue')+'</span> ':'')+L('ครบกำหนด ','Due ')+fmtDue(x.due)}
 function render(){
   var h='',t=trip(),o=document.getElementById('sh');
   if(o)o.remove();
@@ -736,11 +782,12 @@ function render(){
     if(!S.trips.length)h+='<div class="empty">ยังไม่มีทริป<br>สร้างทริปแรก แล้วพิมพ์ชื่อเพื่อนได้เลย</div>';
     S.trips.forEach(function(x){
       var tr=simplify(balances(x)),open=tr.length;
-      h+='<div class="card row" onclick="openTrip(\''+x.id+'\')" style="cursor:pointer"><div class="grow"><b>'+esc(x.title)+'</b><div class="mute">'+x.members.length+' คน, '+x.expenses.length+' รายการ</div></div><span class="'+(!x.expenses.length?'mute':open?'neg':'pos')+'">'+(!x.expenses.length?'ยังไม่มีรายการ':open?'ค้าง '+open+' โอน':'เคลียร์แล้ว')+'</span></div>';
+      h+='<div class="card row" onclick="openTrip(\''+x.id+'\')" style="cursor:pointer"><div class="grow"><b>'+esc(x.title)+'</b><div class="mute">'+x.members.length+' คน, '+x.expenses.length+' รายการ'+homeDue(x)+'</div></div><span class="'+(!x.expenses.length?'mute':open?'neg':'pos')+'">'+(!x.expenses.length?'ยังไม่มีรายการ':open?'ค้าง '+open+' โอน':'เคลียร์แล้ว')+'</span></div>';
     });
     h+='</main><button class="pri fab" onclick="S.modal=\'trip\';render()">+ สร้างทริปใหม่</button>';
   }else{
     h+='<header><button class="ghost sm" style="font-size:22px" onclick="openSb()" aria-label="เมนู">&#9776;</button><button class="ghost sm" onclick="home()" aria-label="กลับ">&lsaquo; ทริป</button><h1>'+esc(t.title)+'</h1></header><main>';
+    if(S.tab!=='mem')h+=dueBanner(t);
     if(S.tab==='exp')h+=viewExp(t);else if(S.tab==='bal')h+=viewBal(t);else h+=viewMem(t);
     h+='</main>';
     if(S.tab==='exp')h+=t.members.length<1?'<button class="pri fab" disabled aria-disabled="true">+ เพิ่มรายการ</button>':'<button class="pri fab" onclick="openExpense()">+ เพิ่มรายการ</button>';
@@ -795,7 +842,7 @@ function viewMem(t){
 }
 function showTripSheet(){
   var s=document.createElement('div');s.className='sheet';s.id='sh';
-  s.innerHTML='<div><h1 style="margin-bottom:12px">ทริปใหม่</h1><input id="tn" onkeydown="if(event.key===\'Enter\')newTrip()" placeholder="ชื่อทริป / ชื่อกลุ่ม" style="margin-bottom:8px"><select id="tc">'+curOpts(ST.cur)+'</select><div class="row" style="margin-top:12px"><button class="grow" onclick="S.modal=null;render()">ยกเลิก</button><button class="grow pri" onclick="newTrip()">สร้างทริป</button></div></div>';
+  s.innerHTML='<div><h1 style="margin-bottom:12px">ทริปใหม่</h1><input id="tn" onkeydown="if(event.key===\'Enter\')newTrip()" placeholder="ชื่อทริป / ชื่อกลุ่ม" style="margin-bottom:8px"><select id="tc">'+curOpts(ST.cur)+'</select><div class="mute" style="margin:12px 0 4px">กำหนดโอนเงิน (ไม่บังคับ)</div><input id="td" type="date"><div class="row" style="margin-top:12px"><button class="grow" onclick="S.modal=null;render()">ยกเลิก</button><button class="grow pri" onclick="newTrip()">สร้างทริป</button></div></div>';
   document.body.appendChild(s);document.getElementById('tc').value=ST.cur;setTimeout(function(){document.getElementById('tn').focus()},0);
 }
 function renderModal(){
@@ -826,7 +873,7 @@ function renderModal(){
 }
 function hmClose(){var g=function(i){return document.getElementById(i)};
   if(g('cf')){g('cf').remove();return true}
-  if(g('rimg')){closeImg();return true}if(g('qr')){closeQR();return true}if(g('rec')){closeRec();return true}if(g('imp')){closeImport();return true}if(g('pf')){closeProfile();return true}if(g('ms')){closeMS();return true}
+  if(g('rimg')){closeImg();return true}if(g('qr')){closeQR();return true}if(g('rec')){closeRec();return true}if(g('due')){closeDue();return true}if(g('imp')){closeImport();return true}if(g('pf')){closeProfile();return true}if(g('ms')){closeMS();return true}
   if(g('sh')){S.modal=null;render();return true}if(g('sb')){closeSb();return true}return false}
 document.addEventListener('keydown',function(e){if(e.key!=='Escape'||e.defaultPrevented)return;hmClose()});
 /* Android back button / browser back: close popups -> back to home -> press twice to exit */
@@ -836,6 +883,7 @@ window.addEventListener('popstate',function(){
   if(hmClose()||(S.cur&&(home(),true))){history.pushState({hm:1},'');return}
   if(Date.now()-hmExit<2000){history.back();return}
   hmExit=Date.now();toast('กดย้อนกลับอีกครั้งเพื่อออก');history.pushState({hm:1},'')})}catch(e){}
+try{schedNotif()}catch(e){}
 render();
 </script>
 <script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&location.hostname!=='localhost'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>

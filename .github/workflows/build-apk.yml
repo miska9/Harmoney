@@ -51,13 +51,21 @@ jobs:
         run: |
           npm install
           # ติดตั้ง Capacitor ให้ครบเสมอ แม้ package.json ใน repo จะเป็นเวอร์ชันเก่า
-          npm install --no-save @capacitor/core@^7.0.0 @capacitor/cli@^7.0.0 @capacitor/android@^7.0.0 @capacitor/share@^7.0.0 @capacitor/filesystem@^7.0.0 @capacitor/assets@^3.0.5
+          npm install --no-save @capacitor/core@^7.0.0 @capacitor/cli@^7.0.0 @capacitor/android@^7.0.0 @capacitor/share@^7.0.0 @capacitor/filesystem@^7.0.0 @capacitor/local-notifications@^7.0.0 @capacitor/assets@^3.0.5
           npm run vendor
           npx cap --version
 
       - name: Add Android platform
         run: |
           if [ ! -d android ]; then npx cap add android; fi
+
+      - name: Allow notifications on Android 13+
+        run: |
+          M=android/app/src/main/AndroidManifest.xml
+          for P in POST_NOTIFICATIONS RECEIVE_BOOT_COMPLETED; do
+            grep -q "android.permission.$P" "$M" || sed -i "0,/<application/s##<uses-permission android:name=\"android.permission.$P\" />\n    <application#" "$M"
+          done
+          grep -n "uses-permission" "$M"
 
       - name: Generate app icon and splash
         run: npx capacitor-assets generate --android
