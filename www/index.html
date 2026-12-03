@@ -771,7 +771,7 @@ function schedNotifNow(){var P=lnP();if(!P)return;
    var body=tx(nm[0]+(nm.length>1?L(' และอีก '+(nm.length-1)+' คน',' and '+(nm.length-1)+' more'):'')+' ยังค้างค่าชำระอยู่นะ อย่าลืมไปเตือนเพื่อนด้วยล่ะ');
    var x=t.due.split('-');
    for(var k=0;k<7;k++){var at=new Date(+x[0],+x[1]-1,+x[2]+k,9,0,0);if(at.getTime()<=now)continue;
-    list.push({id:hashId(t.id)*10+k,title:t.title,body:body,schedule:{at:at,allowWhileIdle:true}})}});
+    list.push({id:hashId(t.id)*10+k,title:t.title,body:body,smallIcon:'ic_stat_harmoney',iconColor:'#7C5CFF',schedule:{at:at,allowWhileIdle:true}})}});
   if(list.length)return P.schedule({notifications:list})}).catch(function(){})}catch(e){}}
 function homeDue(x){if(!x.due)return '';var d=dueInfo(x);return ' · '+(d.open&&d.days<0?'<span class="neg">'+L('เลยกำหนด','Overdue')+'</span> ':'')+L('ครบกำหนด ','Due ')+fmtDue(x.due)}
 function render(){

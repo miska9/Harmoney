@@ -61,6 +61,9 @@ jobs:
 
       - name: Allow notifications on Android 13+
         run: |
+          # โลโก้ในแจ้งเตือน (ไอคอนเล็กสีเดียว + ไอคอนใหญ่สี)
+          mkdir -p android/app/src/main/res
+          cp -r android-res/. android/app/src/main/res/
           M=android/app/src/main/AndroidManifest.xml
           for P in POST_NOTIFICATIONS RECEIVE_BOOT_COMPLETED; do
             grep -q "android.permission.$P" "$M" || sed -i "0,/<application/s##<uses-permission android:name=\"android.permission.$P\" />\n    <application#" "$M"
