@@ -388,7 +388,7 @@ function tagOrder(keys){return keys.slice().sort(function(a,b){var i=CATS.indexO
 function closeRec(){var o=document.getElementById('rec');if(o)o.remove()}
 function tg(e){return e.tag&&e.tag!=='อื่นๆ'?e.tag:''}
 function tk(e){return tg(e)||e.title}
-function uTxt(t){return t.cur==='THB'?'บาท':t.cur}
+function uTxt(t){return !t?'':t.cur==='THB'?'บาท':t.cur}
 var CHK='<svg class="cis" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 var ICP={msg:'<path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 16.5H10l-4.5 3.5v-3.5H5A1.5 1.5 0 0 1 3.5 15V6.5A1.5 1.5 0 0 1 5 5z"/><path d="M8 9.5h8M8 12.5h5"/>',list:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',qr:'<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3M20 14v.01M14 20h.01M17 20h3v-3"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H16"/>',imp:'<path d="M12 4v11M7.5 11 12 15.5 16.5 11M4 20h16"/>',trash:'<path d="M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v5M14 11v5"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>'};
 function IC(n){return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+ICP[n]+'</svg>'}
@@ -511,7 +511,7 @@ function nativeShare(b64){var C=window.Capacitor,P=C&&C.Plugins;if(!(C&&C.isNati
  P.Filesystem.writeFile({path:'harmoney-receipt.png',data:b64,directory:'CACHE'}).then(function(r){return P.Share.share({title:tx('ใบเสร็จ')+' HARMONEY',url:r.uri})}).catch(function(){toast('แชร์ไม่สำเร็จ')});return true}
 var FBURL='https://docs.google.com/forms/d/e/1FAIpQLSfKN3q6pKHuc5eN_jvTqy7nZ28IrOX1nL2toxi2zWt-fzkneA/viewform';
 function sendFb(){try{var w=window.open(FBURL,'_blank','noopener');if(!w)location.href=FBURL}catch(e){location.href=FBURL}}
-var APPV='2026.12.03-b';
+var APPV='2026.12.04';
 function sbHtml(){
  var seg=[['auto','อัตโนมัติ'],['light','สว่าง'],['dark','มืด']].map(function(x){return '<button class="'+(ST.theme===x[0]?'on':'')+'" onclick="setTheme(\''+x[0]+'\')">'+x[1]+'</button>'}).join('');
  var cs=curOpts(ST.cur);
@@ -563,10 +563,10 @@ var MSid=null;
 function msBody(m){var t=trip(),I=INTL.indexOf(m.bank)>=0;return '<div class="row" style="gap:12px;margin-bottom:14px">'+av(t,m.id)+'<h1 class="grow" style="margin:0">'+esc(m.name)+'</h1></div><div class="mute" style="font-size:12px;margin:0 0 4px">ช่องทางรับเงิน</div><select onchange="msBank(this.value)">'+bkOpts(m.bank)+'</select><div class="mute" style="font-size:12px;margin:12px 0 4px">บัญชีรับเงิน</div><input id="msp" placeholder="'+(I?'ID / อีเมล / เลขบัญชีผู้รับ (ไม่บังคับ)':'เลขบัญชี / เบอร์พร้อมเพย์ (ไม่บังคับ)')+'" value="'+esc(m.pp||'')+'" onchange="setPP(MSid,this.value)" inputmode="'+(I?'text':'numeric')+'" autocomplete="off"><div class="row" style="margin-top:18px;gap:10px"><button type="button" class="danger grow" onclick="msDel()">ลบสมาชิก</button><button type="button" class="pri grow" onclick="closeMS()">เสร็จสิ้น</button></div>'}
 function openMem(id){var m=trip().members.find(function(x){return x.id===id});if(!m)return;MSid=id;var o=document.getElementById('ms');if(o)o.remove();var s=document.createElement('div');s.className='sheet';s.id='ms';s.style.zIndex=9;s.innerHTML='<div>'+msBody(m)+'</div>';s.onclick=function(e){if(e.target===s)closeMS()};document.body.appendChild(s)}
 function msSave(){var i=document.getElementById('msp');if(i&&MSid)setPP(MSid,i.value)}
-function msBank(v){msSave();var m=trip().members.find(function(x){return x.id===MSid}),s=document.getElementById('ms');if(!m||!s)return;m.bank=v;save();frSave(m);s.firstChild.innerHTML=msBody(m)}
+function msBank(v){msSave();var t=trip();if(!t)return;var m=t.members.find(function(x){return x.id===MSid}),s=document.getElementById('ms');if(!m||!s)return;m.bank=v;save();frSave(m);s.firstChild.innerHTML=msBody(m)}
 function closeMS(){msSave();var o=document.getElementById('ms');if(o)o.remove();MSid=null;render()}
 function msDel(){if(!MSid)return;msSave();delMember(MSid)}
-function setPP(id,v){var m=trip().members.find(function(m){return m.id===id});m.pp=v.trim();save();frSave(m)}
+function setPP(id,v){var t=trip();if(!t)return;var m=t.members.find(function(m){return m.id===id});if(!m)return;m.pp=v.trim();save();frSave(m)}
 /* saved friends: remember each friend's account across trips (local only) */
 function frKey(n){return String(n||'').trim().toLowerCase()}
 function frSave(m){if(!m||!m.name)return;var k=frKey(m.name);ST.friends=ST.friends||{};if(!m.pp&&!m.bank){if(ST.friends[k]){delete ST.friends[k];saveST()}return}ST.friends[k]={name:m.name,pp:m.pp||'',bank:m.bank||''};saveST()}
@@ -592,7 +592,7 @@ function fxHtml(t){var fx=D.fx||{};if(!D.fxOpen)return '<button class="fxb op" o
  return '<div class="card" style="padding:12px;margin-bottom:8px"><div class="row" style="gap:6px"><select id="fxc" onchange="fxSel()" style="flex:1.8">'+curOpts(c)+'</select><input id="fxa" type="number" inputmode="decimal" step="any" placeholder="จำนวนในสกุลนั้น" value="'+esc(fx.a||'')+'" oninput="fxCalc()" style="flex:1"></div><div class="mute" id="fxl" style="margin:8px 0 4px"></div><input id="fxr" type="number" inputmode="decimal" step="any" placeholder="เรตแลกเปลี่ยน" value="'+esc(fx.r||'')+'" oninput="fxCalc()"><div class="mute" id="fxs" style="font-size:12px;margin:6px 0 0"></div><div class="row" style="margin-top:10px;align-items:center"><b class="grow" id="fxo">'+fxPrev(t,fx)+'</b><button type="button" id="fxap" class="fxb pr" onclick="fxApply()"'+(D.fxv>0?'':' disabled')+'><i><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>ใช้ยอดนี้</button></div><div class="row" style="margin-top:8px"><button id="fxbtn" class="fxb" onclick="fxAuto(true)"><i><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></svg></i>อัปเดตเรต</button><span class="grow"></span><button class="fxb gb" onclick="fxTog()">ปิดตัวแปลง</button></div></div>'}
 function fxTog(){syncD();D.fxOpen=!D.fxOpen;renderModal();if(D.fxOpen)setTimeout(function(){fxCalc(true);fxAuto()},0)}
 function fxSel(){document.getElementById('fxr').value='';fxCalc();fxAuto()}
-function fxCalc(init){var t=trip(),c=document.getElementById('fxc').value,a=parseFloat(document.getElementById('fxa').value),rs=document.getElementById('fxr').value,r=parseFloat(rs);
+function fxCalc(init){var t=trip();if(!t||!document.getElementById('fxc')||!document.getElementById('fxa')||!document.getElementById('fxr'))return;var c=document.getElementById('fxc').value,a=parseFloat(document.getElementById('fxa').value),rs=document.getElementById('fxr').value,r=parseFloat(rs);
  if(init&&!rs){var sv=(ST.rates||{})[c+'>'+t.cur];if(sv){document.getElementById('fxr').value=String(sv);r=sv}}
  D.fx={c:c,a:document.getElementById('fxa').value,r:document.getElementById('fxr').value};
  document.getElementById('fxl').textContent='1 '+c+' = ? '+t.cur;
@@ -704,7 +704,7 @@ function summaryText(){
 }
 function go(tab){S.tab=tab;render()}
 function openTrip(id){S.cur=id;S.tab='exp';render()}
-function home(){S.cur=null;S.modal=null;render()}
+function home(){['sh','ms','due','cf','imp','pf','qr','rec','rimg'].forEach(function(i){var o=document.getElementById(i);if(o)o.remove()});MSid=null;S.cur=null;S.modal=null;render()}
 function rateUi(){var t=trip(),n=document.getElementById('tcur').value,l=document.getElementById('trl'),tr=document.getElementById('trate'),st=document.getElementById('trs');if(l)l.textContent='1 '+t.cur+' = ? '+n;
  if(n===t.cur){tr.value='1';st.textContent='';return}
  tr.value='';st.textContent=tx('กำลังดึงเรตล่าสุด…');
@@ -724,7 +724,8 @@ function applyCur(nc,rt){var t=trip();if(!t)return;var dg=dec({cur:nc}),rd=funct
  t.cur=nc;save();render();toast('เปลี่ยนสกุลเงินแล้ว')}
 function delTrip(){var t=trip();if(!t)return;askConfirm('ลบทริป “'+esc(t.title)+'” ใช่ไหม?',function(){S.trips=S.trips.filter(function(x){return x.id!==t.id});S.cur=null;S.modal=null;save();render()},'รายการ ใบเสร็จ และประวัติการโอนทั้งหมดของทริปนี้จะหายถาวร และกู้คืนไม่ได้','ลบทริป',true)}
 var CFcb=null;
-function askConfirm(msg,cb,detail,ok,danger){CFcb=cb;var o=document.getElementById('cf');if(o)o.remove();var s=document.createElement('div');s.className='sheet';s.id='cf';s.style.zIndex=10;s.innerHTML='<div><h1 style="margin-bottom:8px">'+msg+'</h1>'+(detail?'<div class="mute" style="margin-bottom:14px">'+detail+'</div>':'')+'<div class="row"><button class="grow" onclick="document.getElementById(\'cf\').remove()">ยกเลิก</button><button class="grow '+(danger?'danger':'pri')+'" onclick="document.getElementById(\'cf\').remove();CFcb()">'+(ok||'ยืนยัน')+'</button></div></div>';document.body.appendChild(s)}
+function cfx(run){var o=document.getElementById('cf');if(!o)return;o.remove();var cb=CFcb;CFcb=null;if(run&&cb)cb()}
+function askConfirm(msg,cb,detail,ok,danger){CFcb=cb;var o=document.getElementById('cf');if(o)o.remove();var s=document.createElement('div');s.className='sheet';s.id='cf';s.style.zIndex=10;s.innerHTML='<div><h1 style="margin-bottom:8px">'+msg+'</h1>'+(detail?'<div class="mute" style="margin-bottom:14px">'+detail+'</div>':'')+'<div class="row"><button class="grow" onclick="cfx(0)">ยกเลิก</button><button class="grow '+(danger?'danger':'pri')+'" onclick="cfx(1)">'+(ok||'ยืนยัน')+'</button></div></div>';document.body.appendChild(s)}
 
 /* ---- views ---- */
 var CATS=['ค่าอาหาร','เครื่องดื่ม','ค่าเดินทาง','ค่าที่พัก','ค่าน้ำมัน','ช้อปปิ้ง','อื่นๆ'];
@@ -733,7 +734,7 @@ var CATS=['ค่าอาหาร','เครื่องดื่ม','ค่
 function L(a,b){return ST.lang==='en'?b:a}
 function isoToday(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function isoDiff(a,b){var p=function(s){var x=s.split('-');return Date.UTC(+x[0],+x[1]-1,+x[2])/864e5};return Math.round(p(a)-p(b))}
-function fmtDue(iso){var x=iso.split('-');return new Date(+x[0],+x[1]-1,+x[2]).toLocaleDateString(LC(),{day:'numeric',month:'short'})}
+function fmtDue(iso){var x=iso.split('-'),o={day:'numeric',month:'short'};if(+x[0]!==new Date().getFullYear())o.year='numeric';var d=new Date(2000,+x[1]-1,+x[2]);d.setFullYear(+x[0]);return d.toLocaleDateString(LC(),o)}
 function dueInfo(t){if(!t||!t.due)return null;var tr=simplify(balances(t)),debt={},order=[];
   tr.forEach(function(x){if(!debt[x.from]){debt[x.from]=[];order.push(x.from)}debt[x.from].push(x)});
   return {days:isoDiff(t.due,isoToday()),tr:tr,debt:debt,order:order,open:tr.length>0}}

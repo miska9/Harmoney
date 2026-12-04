@@ -1,0 +1,74 @@
+name: Build iOS IPA (unsigned, for sideloading)
+
+# ไฟล์ .ipa ที่ได้ "ยังไม่เซ็น" ใช้ได้โดยไม่ต้องมีบัญชี Apple Developer
+# นำไปลงเครื่องตัวเองด้วย AltStore หรือ Sideloadly (ล็อกอิน Apple ID ฟรี, หมดอายุทุก 7 วัน)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-ipa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ipa:
+    name: Build unsigned IPA
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: |
+          npm install
+          npm install --no-save @capacitor/core@^7.0.0 @capacitor/cli@^7.0.0 @capacitor/ios@^7.0.0 @capacitor/share@^7.0.0 @capacitor/filesystem@^7.0.0 @capacitor/local-notifications@^7.0.0 @capacitor/assets@^3.0.5
+          npm run vendor
+          npx cap --version
+          xcodebuild -version
+
+      - name: Add iOS platform
+        run: |
+          if [ ! -d ios ]; then npx cap add ios; fi
+
+      - name: Generate app icon and splash
+        run: npx capacitor-assets generate --ios
+
+      - name: Sync web code into iOS project
+        run: npx cap sync ios
+
+      - name: Build app (no code signing)
+        run: |
+          cd ios/App
+          if [ -d App.xcworkspace ]; then TARGET="-workspace App.xcworkspace"; else TARGET="-project App.xcodeproj"; fi
+          xcodebuild $TARGET -scheme App -configuration Release -sdk iphoneos \
+            -derivedDataPath "$RUNNER_TEMP/dd" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build | tail -40
+          ls "$RUNNER_TEMP/dd/Build/Products/Release-iphoneos"
+
+      - name: Package .ipa
+        run: |
+          APP="$RUNNER_TEMP/dd/Build/Products/Release-iphoneos/App.app"
+          test -d "$APP"
+          mkdir -p dist/Payload
+          cp -R "$APP" dist/Payload/
+          (cd dist && zip -qry HARMONEY-unsigned.ipa Payload && rm -rf Payload)
+          ls -lh dist
+          unzip -l dist/HARMONEY-unsigned.ipa | grep -E "Info.plist|public/index.html" | head
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: HARMONEY-ipa
+          path: dist/*.ipa
+          if-no-files-found: error
+          retention-days: 30
